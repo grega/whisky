@@ -20,7 +20,7 @@ const PRECACHE = [
   '/api/whisky.json',
   '/assets/css/style.css',
   '/favicon.ico',
-{%- for file in site.static_files %}{% if file.path contains '/assets/' %}{% if file.extname == '.js' or file.extname == '.css' or file.extname == '.woff2' %}
+{%- for file in site.static_files %}{% if file.path contains '/assets/' %}{% if file.extname == '.js' or file.extname == '.css' %}
   '{{ file.path }}',
 {%- endif %}{% endif %}{% endfor %}
 ];
