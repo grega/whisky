@@ -38,3 +38,7 @@ to_try:
   - name: Another Whisky
 ---
 ```
+
+## Offline
+
+`sw.js` is a service worker that saves every page, the search data and all assets, so that the site still works offline.

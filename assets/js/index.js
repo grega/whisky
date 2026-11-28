@@ -59,7 +59,7 @@ fetch(apiURL)
     sorted.forEach(whisky => {
       const listItem = document.createElement('li');
       const link = document.createElement('a');
-      link.href = `/${whisky.country}/?whisky_name=${encodeURIComponent(whisky.name)}`;
+      link.href = `/${whisky.country}?whisky_name=${encodeURIComponent(whisky.name)}`;
       
       // highlight the matching part
       const whiskyName = whisky.name;

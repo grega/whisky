@@ -36,3 +36,17 @@ const whiskyName = getQueryParam('whisky_name');
 if (whiskyName) {
   highlightWhiskyRow(decodeURIComponent(whiskyName));
 }
+
+// offline support: the service worker keeps a copy of the site for when there's no signal (see /sw.js)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+}
+
+// show the "Offline" tag in the navbar while there's no connection
+const offlineNotice = document.querySelector('.offline-notice');
+function updateOfflineNotice() {
+  offlineNotice.classList.toggle('is-hidden', navigator.onLine);
+}
+updateOfflineNotice();
+window.addEventListener('online', updateOfflineNotice);
+window.addEventListener('offline', updateOfflineNotice);
