@@ -62,6 +62,12 @@ th.sort {
   cursor: pointer;
 }
 
+.sort-icon {
+  height: 1em;
+  width: 0.625em;
+  vertical-align: -0.125em;
+}
+
 tr.totals {
   font-weight: bold;
   background-color: transparent !important;

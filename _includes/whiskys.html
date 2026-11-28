@@ -4,11 +4,11 @@
 <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-sticky-header" id="{{include.table_id}}">
   <thead>
     <tr>
-      <th scope="col" class="sort" data-sort="name">Name <i class="fas fa-sort"></i></th>
+      <th scope="col" class="sort" data-sort="name">Name {% include sort-icon.html %}</th>
       {% if include.table_tried %}
-      <th scope="col" class="rating-title sort has-text-centered" data-sort="rating">Rating <i class="fas fa-sort"></i></th>
+      <th scope="col" class="rating-title sort has-text-centered" data-sort="rating">Rating {% include sort-icon.html %}</th>
       {% endif %}
-      <th scope="col" class="owned sort has-text-centered" data-sort="owned">Owned <i class="fas fa-sort"></i></th>
+      <th scope="col" class="owned sort has-text-centered" data-sort="owned">Owned {% include sort-icon.html %}</th>
       <th scope="col" class="link has-text-centered">Link</th>
     </tr>
   </thead>
