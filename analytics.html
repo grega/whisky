@@ -139,7 +139,7 @@ title: Analytics
       
       <div class="column is-6">
         <h4 class="title is-5">Owned & tried ({{ owned_tried }})</h4>
-        <table class="table is-narrow is-fullwidth">
+        <table class="table is-narrow is-fullwidth whisky-list">
           <tbody>
             {% for region in site.regions %}
               {% for whisky in region.tried %}
@@ -166,7 +166,7 @@ title: Analytics
       
       <div class="column is-6">
         <h4 class="title is-5">Owned & to try ({{ owned_to_try }})</h4>
-        <table class="table is-narrow is-fullwidth">
+        <table class="table is-narrow is-fullwidth whisky-list">
           <tbody>
             {% for region in site.regions %}
               {% for whisky in region.to_try %}
@@ -191,7 +191,7 @@ title: Analytics
     <div class="columns">
       <div class="column is-6">
         <h4 class="title is-5">3-star whiskies</h4>
-        <table class="table is-narrow is-fullwidth">
+        <table class="table is-narrow is-fullwidth whisky-list">
           <tbody>
             {% assign found_3 = false %}
             {% for region in site.regions %}
@@ -235,23 +235,21 @@ title: Analytics
     {% assign prior_weight = 10 %}
     {% assign global_mean = global_mean_x1000 | divided_by: 1000.0 | round: 1 %}
     <p class="is-size-7 has-text-grey mb-3">
-      Weighted average uses a Bayesian adjustment to compare regions fairly when tried counts differ:
-      ({{ prior_weight }} × global mean + region total) / ({{ prior_weight }} + tried).
-      Global mean: {{ global_mean }}; prior weight: {{ prior_weight }}.
+      <strong class="has-text-grey">Weighted average</strong> makes it fairer to compare regions with very different numbers of whiskies tried.
     </p>
-    <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth">
+    <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-sticky-header" id="region-comparison">
       <thead>
         <tr>
-          <th>Region</th>
-          <th class="has-text-centered">Tried</th>
-          <th class="has-text-centered">To try</th>
-          <th class="has-text-centered">Total</th>
-          <th class="has-text-centered">Average rating</th>
-          <th class="has-text-centered">Weighted average</th>
-          <th class="has-text-centered">Owned</th>
+          <th scope="col" class="sort" data-sort="name">Region <i class="fas fa-sort"></i></th>
+          <th scope="col" class="sort has-text-centered" data-sort="tried">Tried <i class="fas fa-sort"></i></th>
+          <th scope="col" class="sort has-text-centered" data-sort="to_try">To try <i class="fas fa-sort"></i></th>
+          <th scope="col" class="sort has-text-centered" data-sort="total">Total <i class="fas fa-sort"></i></th>
+          <th scope="col" class="sort has-text-centered" data-sort="avg">Average rating <i class="fas fa-sort"></i></th>
+          <th scope="col" class="sort has-text-centered" data-sort="weighted_avg">Weighted average <i class="fas fa-sort"></i></th>
+          <th scope="col" class="sort has-text-centered" data-sort="owned">Owned <i class="fas fa-sort"></i></th>
         </tr>
       </thead>
-      <tbody>
+      <tbody class="list">
         {% for region in site.regions %}
           {% assign region_name = region.title %}
           {% assign tried = region.tried.size | default: 0 %}
@@ -291,16 +289,24 @@ title: Analytics
           {% endif %}
           
           <tr>
-            <td><a href="{{ region.url }}">{{ region_name }}</a></td>
-            <td class="has-text-centered">{{ tried }}</td>
-            <td class="has-text-centered">{{ to_try }}</td>
-            <td class="has-text-centered"><strong>{{ total }}</strong></td>
-            <td class="has-text-centered">{{ avg }}</td>
-            <td class="has-text-centered">{{ weighted_avg }}</td>
-            <td class="has-text-centered">{{ region_owned }}</td>
+            <td class="name"><a href="{{ region.url }}">{{ region_name }}</a></td>
+            <td class="tried has-text-centered">{{ tried }}</td>
+            <td class="to_try has-text-centered">{{ to_try }}</td>
+            <td class="total has-text-centered"><strong>{{ total }}</strong></td>
+            <td class="avg has-text-centered">{{ avg }}</td>
+            <td class="weighted_avg has-text-centered">{{ weighted_avg }}</td>
+            <td class="owned has-text-centered">{{ region_owned }}</td>
           </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
 </div>
+
+<script type="text/javascript">
+  // region comparison table sorting
+  const regionComparisonList = new List('region-comparison', {
+    valueNames: [ 'name', 'tried', 'to_try', 'total', 'avg', 'weighted_avg', 'owned' ]
+  });
+  regionComparisonList.sort('name', { order: 'asc' });
+</script>
