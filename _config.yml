@@ -39,3 +39,15 @@ plugins:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+# Each file in _regions/ is a region page: its front matter holds the title and the tried / to_try lists
+collections:
+  regions:
+    output: true
+    permalink: /:name
+
+defaults:
+  - scope:
+      type: regions
+    values:
+      layout: region

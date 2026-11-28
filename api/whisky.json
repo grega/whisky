@@ -2,4 +2,8 @@
 layout: null
 ---
 
-{{ site.data | jsonify }}
+{
+{%- for region in site.regions %}
+  {{ region.slug | jsonify }}: { "tried": {{ region.tried | jsonify }}, "to_try": {{ region.to_try | jsonify }} }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+}
