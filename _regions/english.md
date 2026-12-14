@@ -21,5 +21,5 @@ to_try:
   - name: The Lakes Whiskymaker's Reserve No.7
   - name: Circumstance Single Grain Estate Whisky
   - name: Circumstance Single Grain Rye Whisky
-  - name: Circumstantial Barley
+  - name: Circumstance Barley
 ---
