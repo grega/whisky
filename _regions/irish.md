@@ -52,11 +52,15 @@ tried:
   - name: West Cork Black Cask
     rating: 2
 
+  - name: Bushmills 10
+    rating: 2
+
+  - name: Roe & Co
+    rating: 3
+    
 to_try:
   - name: Yellow Spot
   - name: Knappogue Castle 12
-  - name: Bushmills 10
-    owned: true
   - name: Bushmills 16
   - name: Bushmills 21
   - name: Redbreast 21
@@ -69,7 +73,5 @@ to_try:
   - name: Tullamore D.E.W. XO Caribbean Rum Cask Finish
     owned: true
   - name: Method and Madness Single Pot Still
-  - name: Roe & Co
-    owned: true
   - name: Boann Madeira Single Pot Still
 ---
