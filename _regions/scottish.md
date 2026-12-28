@@ -266,6 +266,9 @@ tried:
   - name: Glencadam 10
     rating: 2
 
+  - name: Tamdhu
+    rating: 3
+
 to_try:
   - name: Ardbeg Uigeadail
   - name: Aberlour 12 Double Cask
