@@ -57,6 +57,9 @@ tried:
 
   - name: Roe & Co
     rating: 3
+
+  - name: Green Spot Château Léoville Barton
+    rating: 2
     
 to_try:
   - name: Yellow Spot
@@ -66,8 +69,6 @@ to_try:
   - name: Redbreast 21
   - name: Feckin Irish Whiskey
   - name: Drumshanbo Single Pot Still
-  - name: Green Spot Château Léoville Barton
-    owned: true
   - name: Glendalough Double Barrel
     owned: true
   - name: Tullamore D.E.W. XO Caribbean Rum Cask Finish
